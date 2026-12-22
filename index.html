@@ -1092,7 +1092,16 @@ function deepLink(){
 function hideCode(){source.hidden=true;el('jump').hidden=true;el('open').textContent='Read source';el('open').setAttribute('aria-expanded','false');source.replaceChildren()}
 function selectRow(r){
  current=r;hideCode();
- setLabLink(el('labProof'),paperPick.value||labIds.get(r[0]));el('proofLink').href='#lean-'+encodeURIComponent(r[0]);
+ // A declaration can be shared by several experiments. Keep the originating one
+ // only if this declaration actually occurs in its proof route.
+ const origin=new URLSearchParams(location.search).get('exp');
+ const fromLab=origin && Object.hasOwn(papers,origin) &&
+   (guide[papers[origin].route][2].split(/\s+/).includes(r[0]) ||
+    (origin==='6.1' && guide[papers.cone.route][2].split(/\s+/).includes(r[0])));
+ const selected=paperPick.value || (fromLab ? origin : labIds.get(r[0]));
+ setLabLink(el('labProof'),selected);
+ el('labHome').href=labTarget(selected==='cone'?'6.1':selected||'2.0');
+ el('proofLink').href='#lean-'+encodeURIComponent(r[0]);
  const owner=equations[r[0]];
  el('eqNote').hidden=!owner;
  el('eqNote').textContent=owner?'Lean generated this equation theorem from '+owner+'. The highlighted source line is the definition from which Lean derived the equation.':'';

@@ -74,7 +74,7 @@ td:first-child,th:first-child{text-align:left}tbody tr:nth-child(even){backgroun
 .bridge{padding:18px 20px 16px;font-size:14.5px;color:#324d5d}.bridge h2{margin-bottom:7px}
 #declarations{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
 #declarations a{font:13px/1.35 ui-monospace,monospace;text-decoration:none;overflow-wrap:anywhere;background:#edf3f7;padding:5px 8px;border-radius:4px;color:#22496e;max-width:100%}
-#declarations a:hover{background:var(--mint)}#proofAll{font-weight:650;font-size:14px}
+#declarations a:hover{background:var(--mint)}#proofAll{display:inline-block;min-height:28px;padding:4px 0;font-weight:650;font-size:14px}
 #footnav{margin:24px 0;font-size:14px;align-items:baseline}#footnav a{font-weight:650;text-decoration:none;max-width:48%}
 #footnav a:last-child{text-align:right;margin-left:auto}
 footer{padding-top:17px;border-top:1px solid var(--rule);font-size:12px;line-height:1.65;color:#597080}
@@ -1512,7 +1512,7 @@ function switchTo(id,params,top){
  setText('seeStatement',m.claim+' · p. '+m.page);
  $('topProof').href=$('proofJump').href=$('proofAll').href=mapPath()+'#paper-'+id;
  $('proofJump').href=mapPath()+'#proof-'+id;
- $('declarations').innerHTML=m.lean.map(n=>'<a href="'+esc(mapPath())+'#lean-'+encodeURIComponent(n)+'" title="Go to this Lean declaration">'+esc(n)+'</a>').join('');
+ $('declarations').innerHTML=m.lean.map(n=>'<a href="'+esc(mapPath())+'?exp='+encodeURIComponent(id)+'#lean-'+encodeURIComponent(n)+'" title="Go to this Lean declaration">'+esc(n)+'</a>').join('');
  if(id==='6.1'){
   const extra=document.createElement('a');extra.href=mapPath()+'#paper-cone';extra.textContent='Worked cone example ↗';$('declarations').prepend(extra)
  }
